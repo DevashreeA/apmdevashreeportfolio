@@ -22,8 +22,9 @@ import {
 } from "lucide-react";
 import { Counter, Reveal, SectionLabel } from "@/components/site/motion-primitives";
 import { caseStudies } from "@/data/case-studies";
+import profileAsset from "@/assets/devashree-profile-cafe.png.asset.json";
 
-const PROFILE_IMAGE = "/devashree-profile.jpg";
+const PROFILE_IMAGE = profileAsset.url;
 
 const TITLE = "Devashree Agnihotri | Business Operations & HR Operations Portfolio";
 const DESCRIPTION =
@@ -272,7 +273,7 @@ const contacts = [
   {
     icon: FileDown,
     label: "Download Resume (PDF)",
-    value: "Current resume",
+    value: "Resume",
     href: "/resume.pdf",
   },
 ];
