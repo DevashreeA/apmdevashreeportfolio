@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -22,9 +23,8 @@ import {
 } from "lucide-react";
 import { Counter, Reveal, SectionLabel } from "@/components/site/motion-primitives";
 import { caseStudies } from "@/data/case-studies";
-import profileAsset from "@/assets/devashree-profile-cafe.png.asset.json";
 
-const PROFILE_IMAGE = profileAsset.url;
+const PROFILE_IMAGE = "/devashree-profile.jpg";
 
 const TITLE = "Devashree Agnihotri | Business Operations & HR Operations Portfolio";
 const DESCRIPTION =
@@ -279,6 +279,17 @@ const contacts = [
 ];
 
 function Home() {
+  const profileImageRef = useRef<HTMLImageElement>(null);
+  const [profileImageStatus, setProfileImageStatus] = useState<"loading" | "loaded" | "error">(
+    "loading",
+  );
+
+  useEffect(() => {
+    const image = profileImageRef.current;
+    if (!image?.complete) return;
+    setProfileImageStatus(image.naturalWidth > 0 ? "loaded" : "error");
+  }, []);
+
   return (
     <main>
       {/* HERO */}
@@ -346,24 +357,30 @@ function Home() {
                 <div className="absolute -inset-6 rounded-full bg-primary/25 blur-3xl transition-opacity duration-700 group-hover:opacity-90 opacity-60" />
                 <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-primary/60 via-primary/10 to-transparent" />
                 <div className="relative h-full w-full overflow-hidden rounded-full ring-1 ring-border/70">
-                  <div
-                    className="absolute inset-0 grid place-items-center bg-secondary text-primary"
-                    role="img"
-                    aria-label="Profile photo unavailable for Devashree Agnihotri"
-                  >
-                    <span className="font-display text-6xl" aria-hidden="true">
-                      DA
-                    </span>
-                  </div>
-                  <img
-                    src={PROFILE_IMAGE}
-                    alt="Devashree Agnihotri smiling in a café portrait"
-                    width={640}
-                    height={640}
-                    loading="eager"
-                    className="h-full w-full scale-[1.35] rounded-full object-cover object-[50%_16%] transition-transform duration-700 ease-out group-hover:scale-[1.4]"
-                    onError={(event) => event.currentTarget.remove()}
-                  />
+                  {profileImageStatus !== "error" && (
+                    <img
+                      ref={profileImageRef}
+                      src={PROFILE_IMAGE}
+                      alt="Devashree Agnihotri smiling in a café portrait"
+                      width={640}
+                      height={640}
+                      loading="eager"
+                      className="h-full w-full scale-[1.35] rounded-full object-cover object-[50%_16%] transition-transform duration-700 ease-out group-hover:scale-[1.4]"
+                      onLoad={() => setProfileImageStatus("loaded")}
+                      onError={() => setProfileImageStatus("error")}
+                    />
+                  )}
+                  {profileImageStatus !== "loaded" && (
+                    <div
+                      className="absolute inset-0 grid place-items-center bg-secondary text-primary"
+                      role="img"
+                      aria-label="Profile photo unavailable for Devashree Agnihotri"
+                    >
+                      <span className="font-display text-6xl" aria-hidden="true">
+                        DA
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>
